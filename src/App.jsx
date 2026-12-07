@@ -1,11 +1,14 @@
+import { useState } from 'react'
 import Layout from './components/Layout'
 import Display from './components/Display'
 import Boton from './components/Boton'
 
 function App() {
+  const [pantalla, setPantalla] = useState('')
+
   return (
     <Layout>
-      <Display anterior="12 +" actual="7" />
+      <Display actual={pantalla} />
       <Boton texto="C" className="col-2" />
       <Boton texto="←" />
       <Boton texto="%" className="operador" />
