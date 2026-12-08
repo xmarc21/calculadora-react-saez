@@ -1,6 +1,6 @@
-function Boton({ texto, className }) {
+function Boton({ texto, className, manejarClick }) {
   return (
-    <button className={className}>{texto}</button>
+    <button className={className} onClick={manejarClick}>{texto}</button>
   )
 }
 
