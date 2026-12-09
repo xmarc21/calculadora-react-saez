@@ -10,10 +10,14 @@ function App() {
     setPantalla(pantalla + valor)
   }
 
+  function borrar() {
+    setPantalla('')
+  }
+
   return (
     <Layout>
       <Display actual={pantalla} />
-      <Boton texto="C" className="col-2" />
+      <Boton texto="C" className="col-2" manejarClick={borrar} />
       <Boton texto="←" />
       <Boton texto="%" className="operador" manejarClick={() => agregar('/')} />
       <Boton texto="7" className="numero" manejarClick={() => agregar('7')} />
