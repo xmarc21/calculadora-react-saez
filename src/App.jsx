@@ -14,11 +14,15 @@ function App() {
     setPantalla('')
   }
 
+  function borrarUltimo() {
+    setPantalla(pantalla.slice(0, -1))
+  }
+
   return (
     <Layout>
       <Display actual={pantalla} />
       <Boton texto="C" className="col-2" manejarClick={borrar} />
-      <Boton texto="←" />
+      <Boton texto="←" manejarClick={borrarUltimo} />
       <Boton texto="%" className="operador" manejarClick={() => agregar('/')} />
       <Boton texto="7" className="numero" manejarClick={() => agregar('7')} />
       <Boton texto="8" className="numero" manejarClick={() => agregar('8')} />
