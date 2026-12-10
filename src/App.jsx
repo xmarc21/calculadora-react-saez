@@ -18,6 +18,11 @@ function App() {
     setPantalla(pantalla.slice(0, -1))
   }
 
+  function calcular() {
+    const resultado = eval(pantalla)
+    setPantalla(String(resultado))
+  }
+
   return (
     <Layout>
       <Display actual={pantalla} />
@@ -38,7 +43,7 @@ function App() {
       <Boton texto="+" className="operador" manejarClick={() => agregar('+')} />
       <Boton texto="0" className="col-2 numero" manejarClick={() => agregar('0')} />
       <Boton texto="." className="numero" manejarClick={() => agregar('.')} />
-      <Boton texto="=" className="operador" />
+      <Boton texto="=" className="operador" manejarClick={calcular} />
     </Layout>
   )
 }
