@@ -8,7 +8,11 @@ function App() {
   const [anterior, setAnterior] = useState('')
 
   function agregar(valor) {
-    setPantalla(pantalla + valor)
+    if (pantalla === 'Error') {
+      setPantalla(valor)
+    } else {
+      setPantalla(pantalla + valor)
+    }
   }
 
   function borrar() {
@@ -21,9 +25,17 @@ function App() {
   }
 
   function calcular() {
-    const resultado = eval(pantalla)
-    setAnterior(pantalla)
-    setPantalla(String(resultado))
+    try {
+      const resultado = eval(pantalla)
+      if (resultado === undefined) {
+        setPantalla('Error')
+      } else {
+        setAnterior(pantalla)
+        setPantalla(String(resultado))
+      }
+    } catch {
+      setPantalla('Error')
+    }
   }
 
   return (
