@@ -5,6 +5,7 @@ import Boton from './components/Boton'
 
 function App() {
   const [pantalla, setPantalla] = useState('')
+  const [anterior, setAnterior] = useState('')
 
   function agregar(valor) {
     setPantalla(pantalla + valor)
@@ -12,6 +13,7 @@ function App() {
 
   function borrar() {
     setPantalla('')
+    setAnterior('')
   }
 
   function borrarUltimo() {
@@ -20,12 +22,13 @@ function App() {
 
   function calcular() {
     const resultado = eval(pantalla)
+    setAnterior(pantalla)
     setPantalla(String(resultado))
   }
 
   return (
     <Layout>
-      <Display actual={pantalla} />
+      <Display anterior={anterior} actual={pantalla} />
       <Boton texto="C" className="col-2" manejarClick={borrar} />
       <Boton texto="←" manejarClick={borrarUltimo} />
       <Boton texto="%" className="operador" manejarClick={() => agregar('/')} />
